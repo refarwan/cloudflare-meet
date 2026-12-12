@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --color-theme-50: var(--color-theme-50, #eff6ff);
+  --color-theme-100: var(--color-theme-100, #dbeafe);
+  --color-theme-200: var(--color-theme-200, #bfdbfe);
+  --color-theme-300: var(--color-theme-300, #93c5fd);
+  --color-theme-400: var(--color-theme-400, #60a5fa);
+  --color-theme-500: var(--color-theme-500, #3b82f6);
+  --color-theme-600: var(--color-theme-600, #2563eb);
+  --color-theme-700: var(--color-theme-700, #1d4ed8);
+  --color-theme-800: var(--color-theme-800, #1e40af);
+  --color-theme-900: var(--color-theme-900, #1e3a8a);
+  --color-theme-950: var(--color-theme-950, #172554);
+}
+
+html {
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media screen and (max-width: 768px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not(
+      [type="button"]
+    ):not([type="submit"]):not([type="reset"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+@keyframes popupBackdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popupCardIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.93) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes popupIconPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(-8deg);
+  }
+  65% {
+    transform: scale(1.12) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-popup-backdrop {
+  animation: popupBackdropFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-popup-card {
+  animation: popupCardIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-popup-icon {
+  animation: popupIconPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
