@@ -14,6 +14,12 @@ declare global {
     JWT_SECRET?: string;
   }
 
+  var __sveltekit_cloudflare_platform:
+    | {
+        env?: CloudflareEnv;
+      }
+    | undefined;
+
   namespace App {
     interface Locals {
       user: AuthUser | null;
