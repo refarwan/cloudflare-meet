@@ -1,9 +1,9 @@
 import type { MeetTranslations } from "./type.ts";
 
 export const ID_ID: MeetTranslations = {
-  brandFallback: "Online Meet",
+  brandFallback: "Cloudflare Meet",
   pageTitle: "Video Call",
-  heading: "Online Meet",
+  heading: "Cloudflare Meet",
   subtitle:
     "Gabung ke room dengan kode atau link dari admin. Hanya admin yang dapat membuat room baru.",
   orJoinRoom: "atau gabung room",

@@ -121,7 +121,7 @@ export function generateRandomRoomCode(): string {
   return `${randomCodeSegment(3)}-${randomCodeSegment(4)}-${randomCodeSegment(3)}`;
 }
 
-const MEET_NAME_STORAGE_KEY = "online-meet:display-name";
+const MEET_NAME_STORAGE_KEY = "cf-meet:display-name";
 
 export function loadSavedMeetName(): string {
   if (typeof localStorage === "undefined") return "";

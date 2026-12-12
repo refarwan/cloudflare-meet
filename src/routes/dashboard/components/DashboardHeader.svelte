@@ -21,7 +21,7 @@
         <Icon icon="lucide:video" width="18" />
       </div>
       <div>
-        <h1 class="text-sm font-bold text-gray-900">Dashboard Online Meet</h1>
+        <h1 class="text-sm font-bold text-gray-900">Dashboard Cloudflare Meet</h1>
         <p class="text-xs text-gray-500">Halo, {adminName}</p>
       </div>
     </div>

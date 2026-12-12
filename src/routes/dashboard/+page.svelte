@@ -111,7 +111,7 @@
 </script>
 
 <svelte:head>
-  <title>Dashboard Admin · Online Meet</title>
+  <title>Dashboard Admin · Cloudflare Meet</title>
 </svelte:head>
 
 <div class="min-h-screen bg-gray-50/80">

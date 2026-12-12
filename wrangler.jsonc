@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "online-meet",
+  "name": "cf-meet",
   "main": ".svelte-kit/cloudflare/_worker.js",
   "compatibility_date": "2025-02-14",
   "compatibility_flags": ["nodejs_compat"],
@@ -11,7 +11,7 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "online-meet-db"
+      "database_name": "cf-meet-db"
     }
   ]
 }

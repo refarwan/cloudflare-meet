@@ -1,56 +1,36 @@
-# sv
+# Cloudflare Meet
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Aplikasi meeting / video call online berbasis **SvelteKit**, **Cloudflare Workers**, dan **Cloudflare D1** tanpa perlu konfigurasi `.env` tambahan.
 
-## Creating a project
+## Deploy Mandiri via GitHub (Tanpa Terminal)
 
-If you're seeing this, you've probably already done this step. Congrats!
+1. Push atau fork repository ini ke akun GitHub Anda.
+2. Buka **Cloudflare Dashboard → Compute (Workers) → Workers & Pages → Create → Import a repository**.
+3. Gunakan pengaturan build berikut:
+   - **Build command**: `bun run build`
+   - **Deploy command**: `bunx wrangler deploy`
+4. Klik **Save and Deploy**.
 
-```sh
-# create a new project
-npx sv create my-app
+> Wrangler 4 otomatis membuat database D1 `cf-meet-db` dan mengikatnya ke binding `DB` tanpa konfigurasi manual. Saat aplikasi pertama dibuka, tabel, `jwt_secret`, dan akun admin default (`admin` / `admin123`) otomatis dibuat.
+
+## Pengaturan Cloudflare TURN (Opsional)
+
+Login ke `/login` lalu buka `/dashboard` untuk mengisi `CLOUDFLARE_TURN_TOKEN_ID` dan `CLOUDFLARE_TURN_API_TOKEN` langsung melalui kartu **Pengaturan Cloudflare TURN** (disimpan di database D1).
+
+## Pengembangan Lokal
+
+```bash
+bun install
+bun run dev
 ```
 
-To recreate this project with the same configuration:
+Buka `http://localhost:5173/login` — database SQLite D1 lokal otomatis dibuat di `.wrangler/state` via `platformProxy`.
 
-```sh
-# recreate this project
-bun x sv@1.9.0 create --template minimal --types ts --add prettier eslint tailwindcss="plugins:none" enhanced-img --install bun meet
+## Perintah Verifikasi
+
+```bash
+bun format
+bun lint
+bun check
+bun run build
 ```
-
-## Adding features
-
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.

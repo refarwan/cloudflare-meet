@@ -49,7 +49,7 @@
 </script>
 
 <svelte:head>
-  <title>Login Admin · Online Meet</title>
+  <title>Login Admin · Cloudflare Meet</title>
 </svelte:head>
 
 <main class="flex min-h-screen w-full items-center justify-center bg-gray-50/80 p-4 sm:p-6">
@@ -63,7 +63,7 @@
     <div class="text-center">
       <h1 class="text-xl font-bold text-gray-900">Login Admin</h1>
       <p class="mt-1.5 text-sm text-gray-500">
-        Masuk untuk membuat dan mengelola room Online Meet.
+        Masuk untuk membuat dan mengelola room Cloudflare Meet.
       </p>
     </div>
 
