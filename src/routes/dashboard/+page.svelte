@@ -12,6 +12,7 @@
     generateRandomRoomCode,
     getMeetErrorMessage
   } from "../meet/utils/meet-api.ts";
+  import AccountSettingsCard from "./components/AccountSettingsCard.svelte";
   import ActiveRoomList from "./components/ActiveRoomList.svelte";
   import DashboardHeader from "./components/DashboardHeader.svelte";
   import TurnSettingsCard from "./components/TurnSettingsCard.svelte";
@@ -25,6 +26,7 @@
   const MAX_PARTICIPANTS = 6;
   const CUSTOM_CODE_REGEX = /^[a-z0-9](?:[a-z0-9-]{1,38}[a-z0-9])?$/;
 
+  let currentUser = $derived<AuthUser | null>(data.user);
   let rooms = $derived<VideoCallRoomInfo[]>(data.rooms);
   let roomTitleInput = $state("");
   let customRoomIdInput = $state("");
@@ -115,7 +117,7 @@
 </svelte:head>
 
 <div class="min-h-screen bg-gray-50/80">
-  <DashboardHeader adminName={data.user?.name ?? "Admin"} {loggingOut} onLogout={handleLogout} />
+  <DashboardHeader adminName={currentUser?.name ?? "Admin"} {loggingOut} onLogout={handleLogout} />
 
   <main class="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-12">
     <section class="rounded-3xl border border-gray-200/80 bg-white p-6 sm:p-8 lg:col-span-5">
@@ -167,6 +169,14 @@
       <TurnSettingsCard
         initialTokenId={data.turnSettings.tokenId}
         initialHasApiToken={data.turnSettings.hasApiToken}
+      />
+
+      <AccountSettingsCard
+        initialUsername={currentUser?.username ?? "admin"}
+        initialName={currentUser?.name ?? "Administrator"}
+        onUpdated={(user) => {
+          currentUser = user;
+        }}
       />
     </div>
   </main>
