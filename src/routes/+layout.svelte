@@ -7,6 +7,7 @@
   import "./layout.css";
 
   import favicon from "#lib/assets/favicon.svg";
+  import TopLoader from "#lib/components/TopLoader.svelte";
 
   import type { LayoutProps } from "./$types";
 
@@ -16,5 +17,7 @@
 <svelte:head>
   <link rel="icon" href={favicon} />
 </svelte:head>
+
+<TopLoader />
 
 {@render children()}
